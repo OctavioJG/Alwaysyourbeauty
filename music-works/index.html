@@ -37,7 +37,7 @@
       z-index: 0;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       body::before {
         background-image: url('/mw-background-mobile.jpg');
       }
@@ -121,7 +121,7 @@
 
     #mobile-menu { display: none; }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       #site-nav {
         height: 56px;
         justify-content: space-between;
@@ -355,7 +355,7 @@
       margin-bottom: 28px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       main {
         padding: 88px 24px 48px;
       }
@@ -432,7 +432,7 @@
       opacity: 0.75;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       #site-footer { padding: 24px; }
       .footer-text { font-size: 10px; }
     }
@@ -451,6 +451,7 @@
       <a class="nav-link active" href="/music-works/">Music Works</a>
       <a class="nav-link" href="/music-videos/">Music Videos</a>
       <a class="nav-link" href="https://www.subvert.fm/always-your-beauty" target="_blank" rel="noopener">Music Store</a>
+      <a class="nav-link" href="/unpopular-songs/">Unpopular Songs</a>
     </div>
     <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span>
@@ -462,6 +463,7 @@
     <a class="mobile-nav-link active" href="/music-works/">Music Works</a>
     <a class="mobile-nav-link" href="/music-videos/">Music Videos</a>
     <a class="mobile-nav-link" href="https://www.subvert.fm/always-your-beauty" target="_blank" rel="noopener">Music Store</a>
+    <a class="mobile-nav-link" href="/unpopular-songs/">Unpopular Songs</a>
   </div>
 
   <!-- MAIN -->
@@ -615,7 +617,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 768) setMenuOpen(false);
+      if (window.innerWidth > 900) setMenuOpen(false);
     });
   </script>
 

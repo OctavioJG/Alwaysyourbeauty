@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="The official Always Your Beauty website — a collection of music, visuals and installations." />
   <title>Always Your Beauty</title>
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -331,6 +331,272 @@
     }
 
     @keyframes fin { to { opacity: 1; } }
+
+    /* ── HOMEPAGE REFRESH ── */
+    html, body { height: auto; min-height: 100%; }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(38, 38, 38, 0.18), transparent 34%),
+        linear-gradient(180deg, #070707 0%, #090909 38%, #252525 70%, #777 100%);
+      cursor: auto;
+    }
+
+    #site-nav { gap: 42px; }
+    #nav-links { gap: 34px; }
+    #cursor-dot { display: none; }
+
+    #drift-canvas {
+      height: 100vh;
+    }
+
+    #main {
+      display: block;
+      padding: 48px 0 0;
+    }
+
+    #hero {
+      min-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 24px 80px;
+    }
+
+    #moon-stage { margin-bottom: 38px; }
+
+    #ayb-text {
+      flex-direction: row;
+      gap: 14px;
+      padding: 0;
+    }
+
+    .interaction-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: #f0f0f0;
+      opacity: 0.82;
+    }
+
+    .ayb-line {
+      font-size: clamp(10px, 1.25vw, 13px);
+      letter-spacing: clamp(4px, 0.8vw, 7px);
+    }
+
+    #hint { display: none; }
+
+    #home-features {
+      position: relative;
+      z-index: 3;
+      width: min(100% - 48px, 1040px);
+      margin: 0 auto;
+      padding: 90px 0 130px;
+      display: grid;
+      gap: 56px;
+    }
+
+    .feature-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 34% 66%;
+      min-height: 250px;
+      padding: 12px;
+      overflow: hidden;
+      color: #f4f4f4;
+      text-decoration: none;
+      background: linear-gradient(110deg, #203200, #a3ff00 40%, #4f7100 72%, #caff58);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .feature-card:hover,
+    .feature-card:focus-visible {
+      transform: translateY(-4px);
+      filter: brightness(1.08);
+    }
+
+    .feature-card:focus-visible {
+      outline: 1px solid #f4f4f4;
+      outline-offset: 5px;
+    }
+
+    .feature-card__media,
+    .feature-card__body {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .feature-card__media {
+      background: #060606;
+      overflow: hidden;
+    }
+
+    .feature-card__media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feature-card--release .feature-card__media img {
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .feature-card__body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 36px 48px;
+      text-align: center;
+      background: linear-gradient(115deg, rgba(35, 54, 0, 0.96), rgba(7, 7, 7, 0.88));
+    }
+
+    .feature-card__eyebrow {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .feature-card__title {
+      max-width: 640px;
+      font-size: clamp(20px, 2.3vw, 29px);
+      font-weight: 300;
+      line-height: 1.28;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .feature-card__meta {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .feature-card--store {
+      display: block;
+      min-height: 250px;
+      background: #061127;
+    }
+
+    .feature-card--store picture,
+    .feature-card--store img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .feature-card--store img { object-fit: cover; }
+
+    .feature-card--store::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(3, 9, 23, 0.05) 0%, rgba(3, 9, 23, 0.34) 48%, rgba(3, 9, 23, 0.92) 100%);
+    }
+
+    .feature-card--store .feature-card__body {
+      position: absolute;
+      z-index: 2;
+      inset: 12px 12px 12px 45%;
+      background: transparent;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    #site-footer { background: #070707; }
+
+    @media (max-width: 980px) {
+      #nav-links { display: none; }
+      #menu-toggle { display: flex; }
+      #site-nav { justify-content: space-between; gap: 0; }
+      #mobile-menu {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        right: 0;
+        z-index: 49;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 28px 24px 32px;
+        background: #070707;
+        border-top: 1px solid #111;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      #mobile-menu.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #main { padding-top: 56px; }
+      #hero {
+        min-height: calc(100svh - 56px);
+        padding: 84px 20px 72px;
+      }
+      #moon-stage { margin-bottom: 32px; }
+      #ayb-text { gap: 10px; }
+      .interaction-icon { width: 16px; height: 16px; }
+      .ayb-line { font-size: 9px; letter-spacing: 3.5px; }
+      #home-features {
+        width: min(100% - 40px, 520px);
+        padding: 72px 0 96px;
+        gap: 36px;
+      }
+      .feature-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 9px;
+      }
+      .feature-card__media { aspect-ratio: 1 / 1; }
+      .feature-card__body {
+        min-height: 190px;
+        padding: 34px 24px;
+      }
+      .feature-card__title { font-size: 20px; }
+      .feature-card--store {
+        display: block;
+        aspect-ratio: 1 / 1;
+        padding: 0;
+      }
+      .feature-card--store::after {
+        background: linear-gradient(180deg, transparent 24%, rgba(3, 9, 23, 0.28) 52%, rgba(3, 9, 23, 0.94) 100%);
+      }
+      .feature-card--store .feature-card__body {
+        inset: 54% 18px 18px;
+        min-height: 0;
+        padding: 20px;
+        align-items: center;
+        justify-content: flex-end;
+        text-align: center;
+      }
+      #site-footer {
+        position: relative;
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .feature-card { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -344,6 +610,7 @@
       <a class="nav-link" href="/music-works/">Music Works</a>
       <a class="nav-link" href="/music-videos/">Music Videos</a>
       <a class="nav-link" href="https://www.subvert.fm/always-your-beauty" target="_blank" rel="noopener">Music Store</a>
+      <a class="nav-link" href="/unpopular-songs/">Unpopular Songs</a>
     </div>
     <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span>
@@ -355,6 +622,7 @@
     <a class="mobile-nav-link" href="/music-works/">Music Works</a>
     <a class="mobile-nav-link" href="/music-videos/">Music Videos</a>
     <a class="mobile-nav-link" href="https://www.subvert.fm/always-your-beauty" target="_blank" rel="noopener">Music Store</a>
+    <a class="mobile-nav-link" href="/unpopular-songs/">Unpopular Songs</a>
   </div>
 
   <div id="cursor-dot"></div>
@@ -362,14 +630,42 @@
 
   <!-- MAIN -->
   <main id="main">
-    <div id="moon-stage"></div>
-    <div id="ayb-text">
-      <div class="ayb-line">Always Your Beauty</div>
-      <div class="ayb-line">Deconstruct ΜΕΛΑΓΧΟΛΙΑ</div>
-    </div>
-  </main>
+    <section id="hero" aria-labelledby="interactive-title">
+      <div id="moon-stage" aria-hidden="true"></div>
+      <div id="ayb-text">
+        <svg class="interaction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11V5a2 2 0 0 1 4 0v5" />
+          <path d="M13 9a2 2 0 0 1 4 0v2" />
+          <path d="M17 10a2 2 0 0 1 4 0v4c0 4.4-2.6 7-7 7h-1.5a7 7 0 0 1-5.2-2.3L3.8 15a2 2 0 0 1 2.8-2.8L9 14.5" />
+        </svg>
+        <h1 class="ayb-line" id="interactive-title">Deconstruct ΜΕΛΑΓΧΟΛΙΑ</h1>
+      </div>
+    </section>
 
-  <div id="hint">bring your cursor to the moon</div>
+    <section id="home-features" aria-label="Featured destinations">
+      <a class="feature-card feature-card--release" href="/unpopular-songs/">
+        <div class="feature-card__media">
+          <img src="/assets/unpopular-songs/us-done-done-done-cover.webp" alt="Op. 1 - Done Done Done cover artwork" />
+        </div>
+        <div class="feature-card__body">
+          <span class="feature-card__eyebrow">Unpopular Songs Collection</span>
+          <span class="feature-card__title">Explore the first release in the Unpopular Songs Collection</span>
+          <span class="feature-card__meta">Op. 1 - Done Done Done</span>
+        </div>
+      </a>
+
+      <a class="feature-card feature-card--store" href="https://www.subvert.fm/always-your-beauty" target="_blank" rel="noopener">
+        <picture>
+          <source media="(max-width: 768px)" srcset="/assets/home/home-store-mobile.webp" />
+          <img src="/assets/home/home-store-desktop.webp" alt="Abstract blue portrait artwork" />
+        </picture>
+        <div class="feature-card__body">
+          <span class="feature-card__eyebrow">Music Store</span>
+          <span class="feature-card__title">Visit Always Your Beauty’s Subvert Store</span>
+        </div>
+      </a>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer id="site-footer">
@@ -402,7 +698,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 768) setMenuOpen(false);
+      if (window.innerWidth > 980) setMenuOpen(false);
     });
 
     const COLS = 36;
@@ -575,12 +871,12 @@
     });
     document.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
 
-    document.addEventListener('touchmove', e => {
+    stage.addEventListener('touchmove', e => {
       e.preventDefault();
       mouse.x = e.touches[0].clientX;
       mouse.y = e.touches[0].clientY;
     }, { passive: false });
-    document.addEventListener('touchend', () => {
+    stage.addEventListener('touchend', () => {
       setTimeout(() => { mouse.x = -9999; mouse.y = -9999; }, 800);
     });
 

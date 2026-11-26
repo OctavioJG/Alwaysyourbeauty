@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Op. 1 — Done Done Done, the first work in Always Your Beauty's Unpopular Songs Collection." />
+  <title>Unpopular Songs Collection — Always Your Beauty</title>
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --ink:#fff; --muted:rgba(255,255,255,.72); --line:rgba(255,255,255,.16); --panel:rgba(7,12,4,.86); --green:#aaff00; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-width:320px; color:var(--ink); background:#1c3304; font-family:"Josefin Sans",sans-serif; font-weight:300; line-height:1.55; }
+    body::before { content:""; position:fixed; inset:0; z-index:-2; background:linear-gradient(145deg,#142501 0%,#80c900 35%,#b6ff00 52%,#4e7800 72%,#142600 100%); }
+    body::after { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 78% 20%,rgba(205,255,80,.36),transparent 28%),radial-gradient(circle at 12% 68%,rgba(191,255,0,.18),transparent 31%),linear-gradient(180deg,rgba(0,0,0,.68),transparent 28%,rgba(0,0,0,.35)); pointer-events:none; }
+    a { color:inherit; }
+    img,video { display:block; max-width:100%; }
+    button { font:inherit; }
+    .skip-link { position:fixed; left:16px; top:-80px; z-index:100; padding:10px 14px; background:#fff; color:#000; }
+    .skip-link:focus { top:16px; }
+    #site-nav { position:sticky; top:0; z-index:50; height:56px; display:flex; align-items:center; gap:58px; padding:0 30px; background:rgba(5,5,5,.96); border-bottom:1px solid rgba(255,255,255,.05); }
+    .brand { flex:0 0 auto; color:#fff; font-size:18px; font-weight:600; letter-spacing:.11em; text-decoration:none; white-space:nowrap; }
+    #nav-links { display:flex; align-items:center; gap:42px; }
+    .nav-link { color:rgba(255,255,255,.72); font-size:10px; letter-spacing:.34em; text-decoration:none; text-transform:uppercase; white-space:nowrap; transition:color .2s; }
+    .nav-link:hover,.nav-link:focus-visible,.nav-link[aria-current="page"] { color:#fff; }
+    #menu-toggle { display:none; width:38px; height:38px; padding:9px; border:0; background:transparent; color:#fff; flex-direction:column; justify-content:center; gap:6px; cursor:pointer; }
+    #menu-toggle span { width:100%; height:1px; background:currentColor; transition:transform .25s,opacity .25s; }
+    #menu-toggle.open span:first-child { transform:translateY(3.5px) rotate(45deg); }
+    #menu-toggle.open span:last-child { transform:translateY(-3.5px) rotate(-45deg); }
+    #mobile-menu { display:none; }
+    main { overflow:hidden; }
+    .shell { width:min(1180px,calc(100% - 64px)); margin-inline:auto; }
+    .collection-header { padding:52px 0 24px; }
+    .collection-header p { margin:0 0 5px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(22px,3vw,38px); font-weight:300; letter-spacing:.08em; line-height:1.15; text-transform:uppercase; }
+    h2 { margin:0; font-size:clamp(18px,2vw,28px); font-weight:400; letter-spacing:.08em; text-transform:uppercase; }
+    h3 { margin:0 0 14px; font-size:14px; font-weight:600; letter-spacing:.06em; }
+    .hero { padding:24px 0 70px; }
+    .media-button { position:relative; width:100%; padding:0; border:1px solid rgba(255,255,255,.12); background:#000; cursor:pointer; overflow:hidden; }
+    .media-button img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .play-icon { position:absolute; right:22px; bottom:20px; width:42px; height:42px; display:grid; place-items:center; border:2px solid #fff; border-radius:50%; background:rgba(0,0,0,.55); box-shadow:0 4px 20px rgba(0,0,0,.4); }
+    .play-icon::before { content:""; margin-left:3px; border-left:11px solid #fff; border-top:7px solid transparent; border-bottom:7px solid transparent; }
+    .hero-frame { width:min(820px,100%); margin-inline:auto; }
+    .iframe-wrap { aspect-ratio:16/9; background:#000; }
+    .iframe-wrap iframe { width:100%; height:100%; border:0; }
+    .purchase-row { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:22px; }
+    .action { min-height:48px; display:flex; align-items:center; justify-content:center; padding:11px 18px; border:1px solid rgba(255,255,255,.7); background:#f4f4f4; color:#080808; font-size:10px; font-weight:600; letter-spacing:.2em; text-decoration:none; text-transform:uppercase; }
+    .action[aria-disabled="true"] { opacity:.66; cursor:not-allowed; }
+    .release-status { margin:16px 0 0; color:rgba(255,255,255,.78); font-size:10px; letter-spacing:.25em; text-align:center; text-transform:uppercase; }
+    .streaming { width:min(820px,100%); margin:0 auto 82px; display:grid; gap:18px; }
+    .coming-panel { padding:25px 28px; border:1px solid var(--line); background:rgba(7,10,6,.9); text-align:center; }
+    .coming-panel strong { display:block; margin-bottom:6px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
+    .coming-panel span { color:var(--muted); font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+    .platforms { padding:10px 22px; border:1px solid var(--line); background:rgba(7,10,6,.92); }
+    .platform-row { min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .platform-row:last-child { border:0; }
+    .platform-name { font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+    .platform-state { min-width:108px; padding:8px 12px; border:1px solid rgba(255,255,255,.16); color:rgba(255,255,255,.55); font-size:9px; letter-spacing:.18em; text-align:center; text-transform:uppercase; }
+    .work-section { padding:80px 0 90px; background:linear-gradient(90deg,rgba(50,78,0,.82),rgba(18,38,0,.94)); }
+    .about-grid { display:grid; grid-template-columns:minmax(260px,380px) 1fr; gap:72px; align-items:start; }
+    .cover { width:100%; box-shadow:20px 24px 0 rgba(8,15,2,.42),0 30px 70px rgba(0,0,0,.42); }
+    .about-copy p { max-width:690px; margin:0 0 16px; color:rgba(255,255,255,.9); }
+    .lyrics { display:grid; grid-template-columns:1fr 1fr; gap:72px; margin-top:76px; }
+    .lyrics-column p { margin:0 0 20px; white-space:normal; }
+    .lyrics-title { font-weight:600; }
+    .studies { padding:80px 0 100px; background:linear-gradient(125deg,rgba(103,156,0,.87),rgba(62,100,0,.9)); }
+    .section-intro { margin:10px 0 46px; max-width:720px; color:rgba(255,255,255,.86); }
+    .study-grid { display:grid; grid-template-columns:1fr 1fr; gap:54px 38px; }
+    .study-media { position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
+    .study-media button { width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; }
+    .study-media img,.study-media video { width:100%; height:100%; object-fit:cover; }
+    .study-meta { display:grid; grid-template-columns:1fr auto; gap:16px; margin-top:12px; color:rgba(255,255,255,.9); font-size:10px; line-height:1.45; }
+    .study-title { display:block; font-weight:400; }
+    .credits-wrap { padding:0 0 88px; background:linear-gradient(120deg,rgba(70,110,0,.91),rgba(167,240,22,.42)); }
+    .credits { width:min(880px,calc(100% - 64px)); padding:48px 56px; border-radius:0 26px 26px 0; background:rgba(36,66,0,.83); }
+    .credits p { margin:0 0 18px; color:rgba(255,255,255,.9); }
+    .credits strong { font-weight:600; }
+    footer { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:28px; padding:22px 30px; background:#050505; border-top:1px solid rgba(255,255,255,.08); color:rgba(255,255,255,.42); font-size:9px; letter-spacing:.28em; text-transform:uppercase; }
+    footer a { color:rgba(255,255,255,.8); text-decoration:none; }
+    :focus-visible { outline:2px solid #fff; outline-offset:4px; }
+    @media (max-width:980px) {
+      #site-nav { justify-content:space-between; gap:0; padding:0 22px; }
+      #nav-links { display:none; }
+      #menu-toggle { display:flex; }
+      #mobile-menu { position:fixed; z-index:45; inset:56px 0 auto; display:flex; flex-direction:column; gap:0; padding:22px; background:rgba(5,5,5,.98); border-bottom:1px solid var(--line); opacity:0; visibility:hidden; transform:translateY(-10px); transition:.22s ease; }
+      #mobile-menu.open { opacity:1; visibility:visible; transform:none; }
+      .mobile-nav-link { padding:16px 4px; border-bottom:1px solid rgba(255,255,255,.08); color:rgba(255,255,255,.78); font-size:11px; letter-spacing:.28em; text-decoration:none; text-transform:uppercase; }
+    }
+    @media (max-width:720px) {
+      .shell { width:min(100% - 36px,620px); }
+      .collection-header { padding-top:34px; }
+      .hero { padding-bottom:54px; }
+      .purchase-row { grid-template-columns:1fr; gap:12px; }
+      .streaming { margin-bottom:58px; }
+      .platforms { padding:6px 16px; }
+      .about-grid { grid-template-columns:1fr; gap:48px; }
+      .cover { width:min(100%,460px); }
+      .work-section,.studies { padding:60px 0 70px; }
+      .lyrics { grid-template-columns:1fr; gap:0; margin-top:56px; }
+      .study-grid { grid-template-columns:1fr; gap:42px; }
+      .credits { width:calc(100% - 18px); padding:38px 28px; border-radius:0 20px 20px 0; }
+      footer { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav id="site-nav" aria-label="Primary navigation">
+    <a class="brand" href="/">ALWAYS YOUR BEAUTY</a>
+    <div id="nav-links">
+      <a class="nav-link" href="/music-works/">Music Works</a>
+      <a class="nav-link" href="/music-videos/">Music Videos</a>
+      <a class="nav-link" href="https://www.subvert.fm/always-your-beauty" target="_blank" rel="noopener">Music Store</a>
+      <a class="nav-link" href="/unpopular-songs/" aria-current="page">Unpopular Songs</a>
+    </div>
+    <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </nav>
+  <div id="mobile-menu" aria-hidden="true">
+    <a class="mobile-nav-link" href="/music-works/">Music Works</a>
+    <a class="mobile-nav-link" href="/music-videos/">Music Videos</a>
+    <a class="mobile-nav-link" href="https://www.subvert.fm/always-your-beauty" target="_blank" rel="noopener">Music Store</a>
+    <a class="mobile-nav-link" href="/unpopular-songs/" aria-current="page">Unpopular Songs</a>
+  </div>
+
+  <main id="main">
+    <header class="collection-header shell">
+      <p>Unpopular Songs Collection</p>
+      <h1>Op. 1 — Done Done Done</h1>
+    </header>
+
+    <section class="hero shell" aria-label="Done Done Done music video">
+      <div class="hero-frame">
+        <div id="youtube-player">
+          <button class="media-button" type="button" aria-label="Play Done Done Done on YouTube">
+            <img src="/assets/unpopular-songs/us-done-done-done-youtube.webp" alt="Always Your Beauty — Done Done Done video thumbnail" />
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="purchase-row" aria-label="Purchase links coming soon">
+          <span class="action" aria-disabled="true">Subvert Store</span>
+          <span class="action" aria-disabled="true">Bandcamp</span>
+        </div>
+        <p class="release-status">Available November 27</p>
+      </div>
+    </section>
+
+    <section class="streaming shell" aria-label="Streaming availability">
+      <div class="coming-panel"><strong>Streaming player</strong><span>Available November 27</span></div>
+      <div class="platforms">
+        <div class="platform-row"><span class="platform-name">Spotify</span><span class="platform-state">Coming Nov 27</span></div>
+        <div class="platform-row"><span class="platform-name">Apple Music</span><span class="platform-state">Coming Nov 27</span></div>
+        <div class="platform-row"><span class="platform-name">Deezer</span><span class="platform-state">Coming Nov 27</span></div>
+        <div class="platform-row"><span class="platform-name">Tidal</span><span class="platform-state">Coming Nov 27</span></div>
+        <div class="platform-row"><span class="platform-name">Amazon Music</span><span class="platform-state">Coming Nov 27</span></div>
+      </div>
+    </section>
+
+    <section class="work-section">
+      <div class="shell">
+        <div class="about-grid">
+          <img class="cover" src="/assets/unpopular-songs/us-done-done-done-cover.webp" alt="Op. 1 — Done Done Done cover artwork" />
+          <div class="about-copy">
+            <h3>About the work</h3>
+            <p>Op. 1 - Done Done Done marks a return to lo-fi sounds, this time as a deliberate creative choice rather than a result of necessity or accident.</p>
+            <p>The song is for anyone wanting to close a chapter, finally pull the plug on something, or even someone. It is a way of saying “I’ve had enough” in a calm, almost playful way. A declaration of independence.</p>
+            <p>It is the first in a series of works I call my “Unpopular Songs” collection. These are songs that do not particularly fit the current playbook for digital engagement and have no intention of doing so.</p>
+            <p>If you’re fed up, declare that you’re done.</p>
+          </div>
+        </div>
+        <div class="lyrics" aria-label="Done Done Done lyrics">
+          <div class="lyrics-column">
+            <p class="lyrics-title">Done Done Done</p>
+            <p>Remember when there was a time and space<br>Where we pretended to be understanding<br>Remember when we used to judge the adults<br>Who were obsessed with time reminiscing<br>Remember when we wouldn’t stop at all<br>We would prefer to keep believing<br>Now here comes the time<br>In which we are all fed up<br>And we deserve to play new beginnings</p>
+            <p>It’s time we all catch up<br>Turn up the stereo<br>To then ease up our minds<br>And take the calling<br>And once we can’t hold on<br>And our energy is off<br>It is time to cut the ties<br>And keep it coming</p>
+            <p>Keep it coming<br>After all we are in it<br>Everybody is both<br>The victim<br>And the perpetrator kind<br>You can push us to our limits<br>Just don’t sit around<br>Expecting that we like it<br>And nothing comes around</p>
+            <p>Your place is going down<br>You are holding to the past<br>Your cycle is up<br>We are done-done-done-done</p>
+          </div>
+          <div class="lyrics-column">
+            <p>We told you not to push too far<br>We’ve reached the point of no return<br>Hold on tight<br>You know it<br>We are done-done-done-done-done</p>
+            <p>Done-done-done-done-done</p>
+            <p>If you rather play the game<br>To pursue your selfish gains<br>You’ll never see us<br>Done-done-done-done-done</p>
+            <p>If you can’t at least respect<br>The living and the dead<br>It is over<br>We are done-done-done-done-done</p>
+            <p>If you chose to stay back there<br>Attacking everybody else<br>You’ll never see us<br>Done-done-done-done-done</p>
+            <p>Done<br>Done<br>Done<br>Done</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="studies">
+      <div class="shell">
+        <h2>Done Done Done - Visual Studies</h2>
+        <p class="section-intro">A series of visual experiments developed in TouchDesigner as part of the creative process behind Op. 1.</p>
+        <div class="study-grid">
+          <article class="study"><div class="study-media"><button type="button" data-video="/assets/unpopular-songs/us-study-01-dancer.mp4" aria-label="Play Study 01 — Dancer"><img src="/assets/unpopular-songs/us-study-01-dancer-thumbnail.webp" alt="Study 01 — Dancer thumbnail" /><span class="play-icon" aria-hidden="true"></span></button></div><div class="study-meta"><div><span class="study-title">Study 01 - Dancer</span><span>TouchDesigner</span></div><span>2026</span></div></article>
+          <article class="study"><div class="study-media"><button type="button" data-video="/assets/unpopular-songs/us-study-02-siamese.mp4" aria-label="Play Study 02 — Siamese"><img src="/assets/unpopular-songs/us-study-02-siamese-thumbnail.webp" alt="Study 02 — Siamese thumbnail" /><span class="play-icon" aria-hidden="true"></span></button></div><div class="study-meta"><div><span class="study-title">Study 02 - Siamese</span><span>TouchDesigner</span></div><span>2026</span></div></article>
+          <article class="study"><div class="study-media"><button type="button" data-video="/assets/unpopular-songs/us-study-03-war.mp4" aria-label="Play Study 03 — War, war, war said Scarlett"><img src="/assets/unpopular-songs/us-study-03-war-thumbnail.webp" alt="Study 03 — War, war, war said Scarlett thumbnail" /><span class="play-icon" aria-hidden="true"></span></button></div><div class="study-meta"><div><span class="study-title">Study 03 - “War, war, war” said Scarlett</span><span>TouchDesigner</span></div><span>2026</span></div></article>
+          <article class="study"><div class="study-media"><button type="button" data-video="/assets/unpopular-songs/us-study-04-all-of-me.mp4" aria-label="Play Study 04 — All of me"><img src="/assets/unpopular-songs/us-study-04-all-of-me-thumbnail.webp" alt="Study 04 — All of me thumbnail" /><span class="play-icon" aria-hidden="true"></span></button></div><div class="study-meta"><div><span class="study-title">Study 04 - All of me</span><span>TouchDesigner</span></div><span>2026</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits-wrap" aria-labelledby="credits-title">
+      <div class="credits">
+        <h3 id="credits-title">Credits</h3>
+        <p><strong>Music &amp; Production</strong><br>Music and lyrics: Always Your Beauty<br>Production, mixing and mastering: Octavio Juarez Garduno</p>
+        <p><strong>Visuals</strong><br>Music video, visual studies and TouchDesigner animations: Octavio Juarez Garduno</p>
+        <p><strong>Archival Footage</strong><br>Atom Bomb [Joe Bonica’s Movie of the Month]<br>Joe Bonica, ca. 1955<br>Public Domain</p>
+        <p>Amateur Film: Medicus Collection: New York World’s Fair, 1939–40 (Reel 5, Part II)<br>P. Medicus, 1939–1940<br>Public Domain</p>
+        <p>Archival footage sourced from the Internet Archive.</p>
+        <p><strong>Release Information</strong><br>Cloud Cuckoo Land Records<br>Catalogue No. CCL-012<br>November 27, 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© Always Your Beauty</span><a href="https://bio.site/alwaysyourbeauty" target="_blank" rel="noopener">Music + Socials</a></footer>
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    toggle.addEventListener('click', () => {
+      const open = toggle.classList.toggle('open');
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.setAttribute('aria-hidden', String(!open));
+    });
+    document.querySelector('#youtube-player button').addEventListener('click', () => {
+      document.getElementById('youtube-player').innerHTML = '<div class="iframe-wrap"><iframe src="https://www.youtube-nocookie.com/embed/68B9GH0s0v0?autoplay=1&rel=0" title="Done Done Done — Always Your Beauty" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+    });
+    document.querySelectorAll('[data-video]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const video = document.createElement('video');
+        video.src = button.dataset.video;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        button.replaceWith(video);
+      }, { once:true });
+    });
+  </script>
+</body>
+</html>
