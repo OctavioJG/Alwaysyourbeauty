@@ -51,6 +51,8 @@
     .action[aria-disabled="true"] { opacity:.66; cursor:not-allowed; }
     .release-status { margin:16px 0 0; color:rgba(255,255,255,.78); font-size:10px; letter-spacing:.25em; text-align:center; text-transform:uppercase; }
     .streaming { width:min(820px,100%); margin:0 auto 82px; display:grid; gap:18px; }
+    .spotify-player { line-height:0; }
+    .spotify-player iframe { width:100%; height:152px; border:0; border-radius:12px; }
     .coming-panel { padding:25px 28px; border:1px solid var(--line); background:rgba(7,10,6,.9); text-align:center; }
     .coming-panel strong { display:block; margin-bottom:6px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
     .coming-panel span { color:var(--muted); font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
@@ -58,7 +60,8 @@
     .platform-row { min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid rgba(255,255,255,.08); }
     .platform-row:last-child { border:0; }
     .platform-name { font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
-    .platform-state { min-width:108px; padding:8px 12px; border:1px solid rgba(255,255,255,.16); color:rgba(255,255,255,.55); font-size:9px; letter-spacing:.18em; text-align:center; text-transform:uppercase; }
+    .platform-state { min-width:108px; padding:8px 12px; border:1px solid rgba(255,255,255,.35); color:#fff; font-size:9px; letter-spacing:.18em; text-align:center; text-decoration:none; text-transform:uppercase; transition:background .2s ease,color .2s ease; }
+    .platform-state:hover,.platform-state:focus-visible { background:#f4f4f4; color:#080808; }
     .work-section { padding:80px 0 90px; background:linear-gradient(90deg,rgba(50,78,0,.82),rgba(18,38,0,.94)); }
     .about-grid { display:grid; grid-template-columns:minmax(260px,380px) 1fr; gap:72px; align-items:start; }
     .cover { width:100%; box-shadow:10px 10px 20px 5px rgba(0,0,0,.25); }
@@ -141,22 +144,25 @@
             <span class="play-icon" aria-hidden="true"></span>
           </button>
         </div>
-        <div class="purchase-row" aria-label="Purchase links coming soon">
-          <span class="action" aria-disabled="true">Subvert Store</span>
-          <span class="action" aria-disabled="true">Bandcamp</span>
+        <div class="purchase-row" aria-label="Purchase links">
+          <a class="action" href="https://www.subvert.fm/always-your-beauty/tracks/done-done-done" target="_blank" rel="noopener">Subvert Store</a>
+          <a class="action" href="https://alwaysyourbeauty.bandcamp.com/track/done-done-done" target="_blank" rel="noopener">Bandcamp</a>
         </div>
-        <p class="release-status">Available November 27</p>
+        <p class="release-status">Available now</p>
       </div>
     </section>
 
     <section class="streaming shell" aria-label="Streaming availability">
-      <div class="coming-panel"><strong>Streaming player</strong><span>Available November 27</span></div>
+      <div class="spotify-player">
+        <iframe title="Spotify player for Done Done Done by Always Your Beauty" src="https://open.spotify.com/embed/track/4GxApuMWzaw6tfsIp3Vhc3?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
       <div class="platforms">
-        <div class="platform-row"><span class="platform-name">Spotify</span><span class="platform-state">Coming Nov 27</span></div>
-        <div class="platform-row"><span class="platform-name">Apple Music</span><span class="platform-state">Coming Nov 27</span></div>
-        <div class="platform-row"><span class="platform-name">Deezer</span><span class="platform-state">Coming Nov 27</span></div>
-        <div class="platform-row"><span class="platform-name">Tidal</span><span class="platform-state">Coming Nov 27</span></div>
-        <div class="platform-row"><span class="platform-name">Amazon Music</span><span class="platform-state">Coming Nov 27</span></div>
+        <div class="platform-row"><span class="platform-name">Spotify</span><a class="platform-state" href="https://open.spotify.com/track/4GxApuMWzaw6tfsIp3Vhc3" target="_blank" rel="noopener">Play</a></div>
+        <div class="platform-row"><span class="platform-name">iTunes Store</span><a class="platform-state" href="https://music.apple.com/ca/album/done-done-done/6831495837?i=6831495838" target="_blank" rel="noopener">Buy</a></div>
+        <div class="platform-row"><span class="platform-name">Apple Music</span><a class="platform-state" href="https://music.apple.com/ca/album/done-done-done/6831495837?i=6831495838" target="_blank" rel="noopener">Play</a></div>
+        <div class="platform-row"><span class="platform-name">Deezer</span><a class="platform-state" href="https://www.deezer.com/track/4394697851" target="_blank" rel="noopener">Play</a></div>
+        <div class="platform-row"><span class="platform-name">Tidal</span><a class="platform-state" href="https://tidal.com/track/576458613/u" target="_blank" rel="noopener">Play</a></div>
+        <div class="platform-row"><span class="platform-name">Amazon Music</span><a class="platform-state" href="https://music.amazon.ca/tracks/B0HQMSVYBF/" target="_blank" rel="noopener">Play</a></div>
       </div>
     </section>
 
